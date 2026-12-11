@@ -28,14 +28,21 @@ const TOTAL_STEPS = 288;
 
 // Tuned on the practice window (2026-12-01..04, 288 steps), kept coarse
 // on purpose: few parameters, wide margins, so the final window (Dec 11-14)
-// does not need the same regime. Practice score 1.0369 BTC (final 1.0557,
-// worst drawdown 1.78%, 5 trades); momentum baseline scores 0.6209.
+// does not need the same regime. Practice score 1.0421 BTC (final 1.0623,
+// worst drawdown 1.90%, 5 trades); momentum baseline scores 0.6209.
+// BUY_PCT 40 (was 30): sizing was the one parameter that improved the
+// practice score in a coordinate sweep (+0.005 BTC) and held up on both
+// halves of the window; every other variant tried (tighter/looser stop,
+// profit target, breakout filter, trend-strength sizing, pyramiding,
+// gap-widening / fast-rising entry filters) was neutral or worse, so
+// none of it was added — extra complexity here is just overfitting
+// a 288-step window with 5 trades.
 const FAST_SPAN = 12;
 const SLOW_SPAN = 24;
 const ENTRY_GAP = 0.004; // fast must clear slow by 0.40% to enter
 const SLOW_RISE_STEPS = 8; // slow EMA must be higher than this many steps ago
 const STOP_PCT = 0.05; // trailing stop: 5% under the high since entry
-const BUY_PCT = 30;
+const BUY_PCT = 40;
 const MAX_POSITIONS = 3;
 const DD_HALT = 0.02; // halt buys and exit all at a 2% equity drawdown
 const HALT_STEPS = 24; // 6 hours
